@@ -1,2 +1,9 @@
 engine:
   name: tofu
+workflows:
+  - tag_query: ''
+    apply:
+      - type: init
+        visible_on: always
+      - type: apply
+        visible_on: failure
