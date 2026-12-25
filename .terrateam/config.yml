@@ -1,6 +1,13 @@
+# A drift plan with restart_on_change off.  The test moves the default branch after the drift
+# plan is dispatched and before the runner starts it.
+
 drift:
-  enabled: false
-  reconcile: true
-  schedule: hourly
+  enabled: true
+  schedules:
+    default:
+      reconcile: false
+      restart_on_change: false
+      schedule: hourly
+      tag_query: ''
 engine:
   name: tofu
