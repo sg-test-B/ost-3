@@ -1,8 +1,7 @@
 access_control:
   enabled: true
+  ci_config_update: ['user:terrateam-test-user01']
   policies:
-  - plan:
-    - repo:maintain
-    tag_query: ''
-engine:
-  name: tofu
+  - tag_query: ''
+    plan: ['*']
+    apply: ['*']
