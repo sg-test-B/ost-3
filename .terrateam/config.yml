@@ -1,2 +1,6 @@
+dirs:
+  marker_terrateam_after_empty_yml:
+    when_modified:
+      autoplan: false
 engine:
   name: tofu
