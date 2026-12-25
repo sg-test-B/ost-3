@@ -1,11 +1,9 @@
-dirs:
-  .:
-    when_modified:
-      file_patterns:
-      - subdir/**/*.tf
-      - ./*.tf
-  subdir/**:
-    when_modified:
-      file_patterns: []
 engine:
   name: tofu
+when_modified:
+  autoapply: false
+  autoplan: true
+  autoplan_draft_pr: true
+  file_patterns:
+  - '**/*.tf'
+  - '**/*.tfvars'
