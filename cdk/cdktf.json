@@ -1,0 +1,1 @@
+{"language":"typescript","app":"node main.js","projectId":"4644","sendCrashReports":"false","terraformProviders":["hashicorp/null@3.2.4"],"terraformModules":[]}
