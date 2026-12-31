@@ -1,49 +1,5 @@
+drift:
+  enabled: false
+  schedule: hourly
 engine:
   name: tofu
-workflows:
-  - tag_query: dir:tools
-    plan:
-      - type: init
-      - type: plan
-      - type: run
-        cmd: ['${TERRATEAM_ROOT}/tools.sh']
-        capture_output: true
-      - type: env
-        name: CONFTEST_VERSION
-        cmd: ['echo', '0.62.0']
-      - type: env
-        name: CHECKOV_VERSION
-        cmd: ['echo', '3.3.10']
-      - type: conftest
-        extra_args: ['--policy', '${TERRATEAM_ROOT}/policy']
-      - type: checkov
-  - tag_query: dir:cdk
-    engine:
-      name: cdktf
-      tf_cmd: tofu
-  - tag_query: dir:pul
-    engine:
-      name: pulumi
-    plan:
-      - type: env
-        name: PULUMI_CONFIG_PASSPHRASE
-        cmd: ['echo', '']
-      - type: run
-        cmd: ['bash', '-c', 'pulumi login file:///tmp && pulumi stack init dev']
-      - type: init
-        extra_args: ['file:///tmp']
-      - type: plan
-dirs:
-  tools:
-    when_modified:
-      file_patterns: ['${DIR}/*.tf']
-  cdk:
-    when_modified:
-      file_patterns: ['${DIR}/*.js']
-    stacks:
-      one: {}
-  pul:
-    when_modified:
-      file_patterns: ['${DIR}/*.yaml']
-    stacks:
-      dev: {}

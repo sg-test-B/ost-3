@@ -34,26 +34,15 @@
      permissions: # Required to pass credentials to the Terrateam action
        id-token: write
        contents: read
-       # Reading and writing the state artifact
-       actions: read
      runs-on: ubuntu-latest
      timeout-minutes: 1440
      name: Terrateam Action
      environment: '${{ github.event.inputs.environment }}'
      steps:
        - uses: actions/checkout@v4
-       - uses: actions/checkout@v4
-         with:
-           repository: terrateamio/action
-           ref: a6c21a78066d2ccc47d4eda6b810d6a9381f8a7c
-           path: .action
-       # What the rebuilt base image has: conftest off PATH, and the two proxies in its place.
-       - run: |
-           sed -i '/^ENTRYPOINT/i RUN mkdir -p /opt/conftest/bin \&\& mv /usr/local/bin/conftest /opt/conftest/bin/ \&\& rm /usr/local/bin/checkov \&\& ln -s /usr/local/proxy/bin/checkov /usr/local/proxy/bin/conftest /usr/local/bin/' .action/Dockerfile
-           tail -4 .action/Dockerfile
        - name: Run Terrateam Action
          id: terrateam
-         uses: ./.action
+         uses: terrateamio/action@v1
          with:
            work-token: '${{ github.event.inputs.work-token }}'
            api-base-url: '${{ github.event.inputs.api-base-url }}'
